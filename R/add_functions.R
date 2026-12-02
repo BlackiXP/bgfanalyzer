@@ -72,9 +72,9 @@ add_whatever=function(x,layer,what,lab="newData",feedback=FALSE){
   if(feedback==TRUE){
     m1 <- paste0(x[["ExpParam"]][["name"]],":",layer," was modified...","\n",what,"\n","... was added!")
     message(m1)
-    
+
   }
-  
+
 
   validate_BGF(x) # check integrity of x
 
@@ -99,7 +99,7 @@ add_ExpParam=function(x,what,feedback=FALSE){
   x<-add_whatever(x = x,layer = "ExpParam",what = what,feedback = feedback) # apply 'add_whatever()' with 'layer="ExpParam"'
 
   validate_BGF(x) # check integrity of x
-  
+
   return(x) # return modified x
 }
 
@@ -293,8 +293,10 @@ add_BG_parameter=function(x,parameter,reactor,time=NULL,value=NULL,name=NULL,mak
   }
 
   if(length(positions)>0){ # if 'length(positions)' is greater 0
-    for(i_pos in positions){ # copy the respective entry in 'value' for each element in 'positions' to 'x$BioGasData[{{i_pos}},{{name}}]'
-      x$BioGasData[{{i_pos}},{{name}}]=value[{{i_pos}}]
+    for(i_pos in positions){
+      param <- time[{{i_pos}}]
+      tar_id <- which(x$BioGasData$time==param)# copy the respective entry in 'value' for each element in 'positions' to 'x$BioGasData[{{i_pos}},{{name}}]'
+      x$BioGasData[{{tar_id}},{{name}}]=value[{{i_pos}}]
     }
 
     missing_positions <- setdiff(seq_along(value), positions)
